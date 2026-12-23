@@ -47,6 +47,11 @@ Arduino의 초음파 센서 데이터를 Wi-Fi/TCP로 Raspberry Pi에 전달합�
 
 ## 3. 시스템 구성과 데이터 흐름
 
+![음식물쓰레기 관제 시스템 구성도: 센서 노드, Raspberry Pi TCP 서버, STM32 현장 관제, MariaDB, OpenCV 및 PHP 웹 관제의 연결 관계](docs/images/system-architecture.png)
+
+<details>
+<summary>상세 데이터 흐름도 (통신·수거 요청 경로)</summary>
+
 ```mermaid
 flowchart TD
     S["HC-SR04 ×3: 거리 측정"] --> A["Arduino UNO: 적재량 계산·LED 표시"]
@@ -60,6 +65,8 @@ flowchart TD
     C["웹캠: 모형 지도 촬영"] --> R
     R -->|"route.jpg / status.json"| W
 ```
+
+</details>
 
 ### 센서 데이터 전달
 
